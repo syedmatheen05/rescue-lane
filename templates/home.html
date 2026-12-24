@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% from '_icons.html' import icon %}
+{% block title %}RoadAssist 24/7 - Roadside Assistance{% endblock %}
+{% block content %}
+<section class="hero" id="home">
+    <div class="wrap">
+        <div class="board hero-board">
+            <div class="hero-copy">
+                <p class="shield"><b>24/7</b> Roadside vehicle assistance</p>
+                <h1>Broken down? We’ll come to you.</h1>
+                <p class="lead">Fast, reliable and affordable emergency roadside support, dispatched to your exact location around the clock.</p>
+                <div class="hero-cta">
+                    <a href="{{ url_for('services_page') }}" class="btn btn-primary btn-lg">{{ icon('wrench', 22) }} Get assistance</a>
+                    <a href="tel:+919876543210" class="btn btn-call btn-lg">{{ icon('phone', 22) }} Call now</a>
+                </div>
+            </div>
+
+            <div class="hero-panel">
+                <h2>What happened?</h2>
+                <ul class="issue-list">
+                    {% for key, glyph, label in [
+                        ('towing', 'tow', 'Vehicle Towing'),
+                        ('fuel', 'fuel', 'Fuel Delivery'),
+                        ('tire', 'tire', 'Flat Tire'),
+                        ('lockout', 'key', 'Lockout Service'),
+                        ('repair', 'wrench', 'Minor Repairs'),
+                        ('battery', 'battery', 'Battery Jump Start')
+                    ] %}
+                    <li><a class="issue" href="{{ url_for('service_request', service_key=key) }}"><span class="icon-plate">{{ icon(glyph, 22) }}</span>{{ label }}<span class="chev">{{ icon('chevron-right', 20) }}</span></a></li>
+                    {% endfor %}
+                </ul>
+                <form class="track-mini" method="post" action="{{ url_for('track_form') }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <label for="hero-track">Already asked for help? Track your request</label>
+                    <div class="track-mini-row">
+                        <input id="hero-track" class="form-control" type="text" name="request_id" placeholder="e.g. RA-483920" autocomplete="off" required minlength="3" maxlength="30">
+                        <button type="submit" class="btn btn-board">Track</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-tight">
+    <div class="wrap">
+        <ul class="facts">
+            <li class="fact"><span class="icon-plate">{{ icon('clock', 24) }}</span><div><strong>24/7 service</strong><span>Emergency help, day or night</span></div></li>
+            <li class="fact"><span class="icon-plate">{{ icon('crosshair', 24) }}</span><div><strong>GPS location support</strong><span>We find you, wherever you are</span></div></li>
+            <li class="fact"><span class="icon-plate">{{ icon('wrench', 24) }}</span><div><strong>Certified mechanics</strong><span>Qualified people on your car</span></div></li>
+            <li class="fact"><span class="icon-plate">{{ icon('heart', 24) }}</span><div><strong>Women safety</strong><span>A priority on every call</span></div></li>
+        </ul>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap">
+        <h2 class="section-title">Help in three steps</h2>
+        <ol class="steps">
+            <li class="step">
+                <span class="step-node">1</span>
+                <h3>Create your profile</h3>
+                <p>Add your name, phone and vehicle once. We attach them to every request you make.</p>
+            </li>
+            <li class="step">
+                <span class="step-node">2</span>
+                <h3>Choose a service</h3>
+                <p>Pick towing, fuel, tyre, lockout, repair or a jump start, and tell us where you are.</p>
+            </li>
+            <li class="step">
+                <span class="step-node">3</span>
+                <h3>Follow your request</h3>
+                <p>Use your request ID to see it move from received to completed. No login needed.</p>
+            </li>
+        </ol>
+    </div>
+</section>
+
+<section class="section section-tight">
+    <div class="wrap">
+        <div class="cta-band">
+            <div>
+                <h2>Stuck right now?</h2>
+                <p>Call +91 98765 43210 and we’ll start helping straight away.</p>
+            </div>
+            <a href="tel:+919876543210" class="btn btn-board btn-lg">{{ icon('phone', 24) }} Call now</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

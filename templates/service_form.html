@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% from '_icons.html' import icon %}
+{% from '_macros.html' import page_head, plate, service_icon %}
+{% block title %}{{ service_name }} Request - RoadAssist 24/7{% endblock %}
+{% block content %}
+{{ page_head(service_name ~ ' Request', 'Tell us where you are and what happened. We’ll take it from there.') }}
+<section class="section">
+    <div class="wrap request-grid">
+        <div class="panel panel-pad">
+            <div class="form-title">
+                <span class="icon-plate icon-plate-dark">{{ service_icon(service_name, 26) }}</span>
+                <h2>{{ service_name }}</h2>
+            </div>
+            <div class="fx fx-2">{{ render_form(form, enctype='multipart/form-data', button_map={'submit': 'primary btn-lg'}) }}</div>
+        </div>
+        <aside class="request-aside">
+            <section class="panel panel-pad">
+                <h2>Your details</h2>
+                {{ plate(current_user.vehicle_number) }}
+                <dl>
+                    <dt>Name</dt><dd>{{ current_user.name }}</dd>
+                    <dt>Phone</dt><dd>{{ current_user.phone }}</dd>
+                    <dt>Vehicle</dt><dd>{{ current_user.vehicle_type }}</dd>
+                </dl>
+                <a class="btn btn-outline btn-sm" href="{{ url_for('profile', next=request.path) }}">{{ icon('pencil', 16) }} Not right? Edit profile</a>
+            </section>
+            <div class="safety">
+                {{ icon('alert', 22) }}
+                <p>While you wait, switch on your hazard lights and, if it’s safe, move away from moving traffic.</p>
+            </div>
+        </aside>
+    </div>
+</section>
+{% endblock %}

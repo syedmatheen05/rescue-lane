@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import page_head, avatar, plate %}
+{% block title %}My Profile - RoadAssist 24/7{% endblock %}
+{% block content %}
+{{ page_head('My Profile', 'These details are attached automatically to every service request you make.') }}
+<section class="section">
+    <div class="wrap profile-grid">
+        <aside class="panel panel-pad profile-card">
+            {{ avatar(current_user.name, 'avatar-lg') }}
+            <h2>{{ current_user.name }}</h2>
+            <p>{{ current_user.email }}</p>
+            {% if current_user.vehicle_number %}<p>{{ plate(current_user.vehicle_number) }}</p>{% endif %}
+        </aside>
+        <div class="panel panel-pad">
+            <div class="fx fx-2">{{ render_form(form, button_map={'submit': 'primary btn-lg'}) }}</div>
+        </div>
+    </div>
+</section>
+{% endblock %}

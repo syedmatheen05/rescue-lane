@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% from '_icons.html' import icon %}
+{% from '_macros.html' import page_head %}
+{% block title %}About - RoadAssist 24/7{% endblock %}
+{% block content %}
+{{ page_head('Why Choose RoadAssist?', 'Emergency Roadside Assistance Anytime, Anywhere.') }}
+<section class="section" id="about">
+    <div class="wrap about-grid">
+        <div>
+            <h2>Breakdowns don’t keep office hours.</h2>
+            <p>RoadAssist is a round-the-clock service for towing, fuel delivery, flat tyres, lockouts, minor repairs and battery jump starts, sent to wherever you are stuck.</p>
+            <div class="cluster">
+                <a class="btn btn-primary" href="{{ url_for('services_page') }}">{{ icon('wrench', 20) }} See our services</a>
+                <a class="btn btn-outline" href="{{ url_for('contact') }}">Contact us</a>
+            </div>
+        </div>
+        <div class="board">
+            <ul class="credentials">
+                <li class="credential">{{ icon('clock', 26) }} 24/7 Emergency Service</li>
+                <li class="credential">{{ icon('heart', 26) }} Women Safety</li>
+                <li class="credential">{{ icon('wrench', 26) }} Certified Mechanics</li>
+                <li class="credential">{{ icon('crosshair', 26) }} GPS Location Support</li>
+                <li class="credential">{{ icon('rupee', 26) }} Affordable Pricing</li>
+                <li class="credential">{{ icon('zap', 26) }} Fast Response</li>
+                <li class="credential">{{ icon('shield', 26) }} Reliable Roadside Assistance</li>
+            </ul>
+        </div>
+    </div>
+</section>
+{% endblock %}

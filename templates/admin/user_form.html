@@ -1,0 +1,10 @@
+{% extends 'admin/_shell.html' %}
+{% block title %}{{ 'New user' if mode == 'new' else 'Edit user' }} - Admin{% endblock %}
+{% block admin_crumb %}<p class="admin-crumb"><a href="{{ url_for('admin_users') }}">Back to users</a></p>{% endblock %}
+{% block admin_title %}{{ 'New user' if mode == 'new' else 'Edit ' ~ user.name }}{% endblock %}
+{% block admin_content %}
+<div class="panel panel-pad max-form">
+    <div class="fx fx-2">{{ render_form(form, button_map={'submit': 'primary'}) }}</div>
+    <p class="mt-4"><a class="btn btn-outline" href="{{ url_for('admin_users') }}">Cancel</a></p>
+</div>
+{% endblock %}

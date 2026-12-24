@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% from '_icons.html' import icon %}
+{% block title %}User Registration - RoadAssist 24/7{% endblock %}
+{% block content %}
+<section class="section section-tight">
+    <div class="wrap">
+        <div class="auth">
+            <aside class="auth-aside board">
+                <div>
+                    <h2>Register once. Get help faster.</h2>
+                    <p>Two minutes now saves typing when you are stuck on the road.</p>
+                </div>
+                <ul class="auth-points">
+                    <li>{{ icon('user', 20) }} Name, phone and vehicle saved to your account</li>
+                    <li>{{ icon('clock', 20) }} Every request listed on your dashboard</li>
+                    <li>{{ icon('pencil', 20) }} Update your details any time</li>
+                </ul>
+                <div class="auth-lane" aria-hidden="true"></div>
+            </aside>
+            <div class="auth-main">
+                <h1>Create your account</h1>
+                <p class="lead">Your name, phone and vehicle details are saved once, so you won't have to enter them for every request.</p>
+                <div class="fx fx-2 fx-reg">{{ render_form(form, button_map={'submit': 'primary btn-lg w-100'}) }}</div>
+                <p class="auth-alt">Already have an account? <a href="{{ url_for('login', next=request.args.get('next')) }}">Login</a></p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

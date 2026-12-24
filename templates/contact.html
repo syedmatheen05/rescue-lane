@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% from '_icons.html' import icon %}
+{% from '_macros.html' import page_head %}
+{% block title %}Contact - RoadAssist 24/7{% endblock %}
+{% block content %}
+{{ page_head('Contact Us', 'Call or email us any time, or find us in Bengaluru.') }}
+<section class="section" id="contact">
+    <div class="wrap contact-grid">
+        <ul class="contact-list">
+            <li class="contact-item"><span class="icon-plate">{{ icon('pin', 24) }}</span><div><strong>Address</strong><span>123 Main Street, Bengaluru</span></div></li>
+            <li><a class="contact-item" href="tel:+918618280966"><span class="icon-plate">{{ icon('phone', 24) }}</span><div><strong>Phone</strong><span>+91 8618280966</span></div></a></li>
+            <li><a class="contact-item" href="mailto:support@roadassist.com"><span class="icon-plate">{{ icon('mail', 24) }}</span><div><strong>Email</strong><span>support@roadassist.com</span></div></a></li>
+        </ul>
+        <div class="map-frame">
+            <iframe src="https://maps.google.com/maps?q=Bengaluru&amp;t=&amp;z=13&amp;ie=UTF8&amp;iwloc=&amp;output=embed" width="100%" height="320" loading="lazy" title="RoadAssist Location"></iframe>
+        </div>
+    </div>
+</section>
+{% endblock %}

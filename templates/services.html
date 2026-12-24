@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% from '_icons.html' import icon %}
+{% from '_macros.html' import page_head %}
+{% block title %}Services - RoadAssist 24/7{% endblock %}
+{% block content %}
+{{ page_head('Our Services', 'Select a service below and provide the required information.') }}
+<section class="section" id="services">
+    <div class="wrap">
+        {% if not current_user.is_authenticated %}
+        <div class="notice notice-info mb-4">
+            {{ icon('info', 22) }}
+            <p><strong>You’ll be asked to log in first.</strong> Your name, phone and vehicle are saved once, so every request takes less typing. <a href="{{ url_for('register') }}">Create an account</a></p>
+        </div>
+        {% endif %}
+        <ul class="services-grid">
+        {% set cards = [
+          ('towing','tow','Vehicle Towing','Professional towing for breakdowns, accidents and vehicle recovery.','Request Towing'),
+          ('fuel','fuel','Fuel Delivery','Emergency fuel delivered directly to your location.','Request Fuel'),
+          ('tire','tire','Flat Tire','Tire repair, replacement and roadside tire assistance.','Request Tire Help'),
+          ('lockout','key','Lockout Service','Get assistance when your keys are locked inside your vehicle.','Request Lockout'),
+          ('repair','wrench','Minor Repairs','On-site assistance for minor vehicle mechanical problems.','Request Repair'),
+          ('battery','battery','Battery Jump Start','Quick battery jump-start assistance at your location.','Request Battery Help')
+        ] %}
+        {% for key, glyph, title, text, button in cards %}
+            <li>
+                <article class="service">
+                    <span class="icon-plate">{{ icon(glyph, 28) }}</span>
+                    <h3>{{ title }}</h3>
+                    <p>{{ text }}</p>
+                    <a class="btn btn-board btn-sm" href="{{ url_for('service_request', service_key=key) }}">{{ button }}</a>
+                </article>
+            </li>
+        {% endfor %}
+        </ul>
+    </div>
+</section>
+{% endblock %}

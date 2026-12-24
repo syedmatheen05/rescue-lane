@@ -1,0 +1,35 @@
+{% extends 'admin/_shell.html' %}
+{% from 'bootstrap5/pagination.html' import render_pagination %}
+{% from '_icons.html' import icon %}
+{% from '_macros.html' import status_badge, plate %}
+{% block title %}Requests - Admin{% endblock %}
+{% block admin_title %}Service requests{% endblock %}
+{% block admin_content %}
+<form method="get" class="filters" role="search">
+    <div class="search">{{ icon('search', 20) }}<input type="search" name="q" value="{{ search }}" class="form-control" placeholder="Search ID, name, phone, email or vehicle number" aria-label="Search requests"></div>
+    <select name="service" class="form-select" aria-label="Service"><option value="">All services</option>{% for s in services %}<option value="{{ s }}" {{ 'selected' if s == service }}>{{ s }}</option>{% endfor %}</select>
+    <select name="status" class="form-select" aria-label="Status"><option value="">All statuses</option>{% for s in statuses %}<option value="{{ s }}" {{ 'selected' if s == status }}>{{ s }}</option>{% endfor %}</select>
+    <button type="submit" class="btn btn-board">Filter</button>
+    <a class="btn btn-outline" href="{{ url_for('admin_requests_export', q=search, service=service, status=status) }}">{{ icon('download', 18) }} CSV</a>
+</form>
+<div class="table-card"><div class="table-scroll">
+    <table class="table table-stack">
+        <thead><tr><th>ID</th><th>Service</th><th>Customer</th><th>Vehicle</th><th>Status</th><th>Created</th></tr></thead>
+        <tbody>
+        {% for r in page.items %}
+            <tr>
+                <td class="cell-primary num-cell" data-label="ID"><a href="{{ url_for('admin_request_detail', request_id=r.id) }}">{{ r.id }}</a></td>
+                <td data-label="Service">{{ r.service }}</td>
+                <td data-label="Customer">{% if r.user %}<a href="{{ url_for('admin_user_detail', user_id=r.user.id) }}">{{ r.user.name }}</a>{% else %}{{ r.details.get('name') or 'Guest' }}{% endif %}<span class="cell-sub">{{ r.details.get('phone', '') }}</span></td>
+                <td class="nowrap" data-label="Vehicle">{% if r.details.get('vehicle_number') %}{{ r.details.get('vehicle_type', '') }} {{ plate(r.details.get('vehicle_number')) }}{% else %}{{ r.details.get('vehicle_type', '–') }}{% endif %}</td>
+                <td data-label="Status">{{ status_badge(r.status) }}</td>
+                <td class="nowrap" data-label="Created">{{ r.createdAt }}</td>
+            </tr>
+        {% else %}
+            <tr><td colspan="6" class="empty-cell">No requests found.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div></div>
+{{ render_pagination(page, endpoint='admin_requests', q=search, service=service, status=status) }}
+{% endblock %}

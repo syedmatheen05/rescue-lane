@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% from '_icons.html' import icon %}
+{% from '_macros.html' import page_head, stars %}
+{% block title %}Feedback - RoadAssist 24/7{% endblock %}
+{% block content %}
+{{ page_head('Feedback', 'Tell us how we did. It helps us get better for the next driver.') }}
+<section class="section">
+    <div class="wrap feedback-grid">
+        <div class="panel panel-pad">
+            <div class="fx">{{ render_form(form, button_map={'submit': 'primary btn-lg'}) }}</div>
+        </div>
+        <div>
+            <div class="panel-head"><h2>Submitted Feedback</h2></div>
+            {% if feedback_items %}
+            <ul class="review-list">
+                {% for item in feedback_items %}
+                <li class="review">
+                    <div class="review-top"><strong>{{ item.name }}</strong>{{ stars(item.rating) }}</div>
+                    <span class="review-cat">{{ item.category }}</span>
+                    <p>{{ item.feedback }}</p>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <div class="empty">
+                <span class="icon-plate">{{ icon('message', 24) }}</span>
+                <h3>No feedback yet</h3>
+                <p>Be the first to tell us how your experience went.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

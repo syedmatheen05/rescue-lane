@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% from '_icons.html' import icon %}
+{% from '_macros.html' import status_badge, page_head, plate, service_icon, empty_art %}
+{% block title %}Dashboard - RoadAssist 24/7{% endblock %}
+{% block content %}
+{% call page_head('Welcome, ' ~ current_user.name) %}
+    <a href="{{ url_for('profile') }}" class="btn btn-outline btn-sm">{{ icon('pencil', 18) }} Edit Profile</a>
+    {% if current_user.is_admin %}<a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline btn-sm">{{ icon('shield', 18) }} Admin Panel</a>{% endif %}
+{% endcall %}
+<section class="section">
+    <div class="wrap dash-grid">
+        <aside class="board vehicle-card">
+            <h2>Your vehicle</h2>
+            {% if current_user.vehicle_number %}{{ plate(current_user.vehicle_number, large=True) }}{% endif %}
+            <dl>
+                <div><dt>Type</dt><dd>{{ current_user.vehicle_type or 'Vehicle not set' }}</dd></div>
+                <div><dt>Phone</dt><dd>{{ current_user.phone }}</dd></div>
+                <div><dt>Email</dt><dd>{{ current_user.email }}</dd></div>
+            </dl>
+            <a href="{{ url_for('profile') }}" class="btn btn-on-dark btn-sm">Update details</a>
+        </aside>
+
+        <div>
+            <div class="quick-actions">
+                <a class="quick quick-primary" href="{{ url_for('services_page') }}"><span class="icon-plate">{{ icon('phone', 24) }}</span><div><strong>Emergency Assistance</strong><span>Request Service</span></div></a>
+                <a class="quick" href="{{ url_for('track_form') }}"><span class="icon-plate">{{ icon('pin', 24) }}</span><div><strong>Track Request</strong><span>Check a request ID</span></div></a>
+                <a class="quick" href="{{ url_for('feedback') }}"><span class="icon-plate">{{ icon('message', 24) }}</span><div><strong>Feedback</strong><span>Give Feedback</span></div></a>
+            </div>
+
+            <div class="panel-head"><h2>My Requests</h2></div>
+            {% if requests %}
+            <ul class="ticket-list">
+                {% for item in requests %}
+                <li>
+                    <a class="ticket" href="{{ url_for('track_request', request_id=item.id) }}">
+                        <span class="icon-plate">{{ service_icon(item.service, 22) }}</span>
+                        <div class="ticket-main">
+                            <strong>{{ item.service }}</strong>
+                            <div class="ticket-meta"><span>Request ID: {{ plate(item.id, 'id') }}</span><span>{{ item.createdAt }}</span></div>
+                        </div>
+                        <div class="ticket-end">{{ status_badge(item.status) }}{{ icon('chevron-right', 20) }}</div>
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <div class="empty">
+                {{ empty_art() }}
+                <h3>No service requests yet</h3>
+                <p>When you ask for help, your request shows up here so you can follow it.</p>
+                <a class="btn btn-primary" href="{{ url_for('services_page') }}">Request Service</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

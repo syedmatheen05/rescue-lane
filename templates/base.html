@@ -1,0 +1,72 @@
+{% from 'bootstrap5/form.html' import render_form %}
+{% from '_icons.html' import icon, brand_mark %}
+{#- Bump this when style.css / app.js change: static files are cached by browsers for a week (see main.py). -#}
+{% set asset_v = '20261124' %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="theme-color" content="#0C5B40">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>{% block title %}RoadAssist 24/7{% endblock %}</title>
+    <script>document.documentElement.classList.add('js');</script>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/favicon.svg') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v=asset_v) }}">
+    {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+<a class="skip-link" href="#main">Skip to content</a>
+{% include 'navbar.html' %}
+
+{#- Flashed messages become toasts. Danger/warning stay until dismissed; success/info fade on their own. -#}
+{% with messages = get_flashed_messages(with_categories=true) %}
+<div class="toasts" aria-label="Notifications" data-toasts>
+    {% for category, message in messages %}
+    {% set kind = category if category in ('success', 'danger', 'warning', 'info') else 'info' %}
+    <div class="toast toast-{{ kind }}" role="{{ 'alert' if kind in ('danger', 'warning') else 'status' }}" data-toast data-kind="{{ kind }}">
+        <span class="toast-icon">{{ icon({'success': 'check-circle', 'danger': 'x-circle', 'warning': 'alert', 'info': 'info'}[kind], 22) }}</span>
+        <p class="toast-text">{{ message }}</p>
+        <button type="button" class="toast-close" aria-label="Dismiss message" data-toast-close>{{ icon('x', 18) }}</button>
+    </div>
+    {% endfor %}
+</div>
+{% endwith %}
+
+<main id="main">
+{% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+    <div class="wrap footer-grid">
+        <div class="footer-about">
+            <a class="brand brand-light" href="{{ url_for('home') }}">{{ brand_mark(36) }}<span class="brand-text">RoadAssist<span class="brand-247">24/7</span></span></a>
+            <p>Emergency Roadside Assistance Anytime, Anywhere.</p>
+            <a class="footer-phone" href="tel:+919876543210">{{ icon('phone', 18) }} +91 98765 43210</a>
+        </div>
+        <nav class="footer-links" aria-label="Services">
+            <h2>Get help</h2>
+            <a href="{{ url_for('services_page') }}">Services</a>
+            <a href="{{ url_for('track_form') }}">Track a request</a>
+            <a href="{{ url_for('dashboard') }}">My dashboard</a>
+        </nav>
+        <nav class="footer-links" aria-label="Company">
+            <h2>RoadAssist</h2>
+            <a href="{{ url_for('about') }}">About</a>
+            <a href="{{ url_for('contact') }}">Contact</a>
+            <a href="{{ url_for('feedback') }}">Feedback</a>
+        </nav>
+    </div>
+    <div class="wrap footer-base">
+        <p>&copy; 2026 RoadAssist. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<a href="tel:+919876543210" class="floating-call" aria-label="Call RoadAssist now">{{ icon('phone', 24) }}<span class="floating-call-label">Call now</span></a>
+
+<script src="{{ url_for('static', filename='js/app.js', v=asset_v) }}" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

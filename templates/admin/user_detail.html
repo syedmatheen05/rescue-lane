@@ -1,0 +1,45 @@
+{% extends 'admin/_shell.html' %}
+{% from '_icons.html' import icon %}
+{% from '_macros.html' import status_badge, delete_form, plate, avatar %}
+{% block title %}{{ user.name }} - Admin{% endblock %}
+{% block admin_crumb %}<p class="admin-crumb"><a href="{{ url_for('admin_users') }}">Back to users</a></p>{% endblock %}
+{% block admin_title %}{{ user.name }}{% endblock %}
+{% block admin_actions %}
+    <a href="{{ url_for('admin_user_edit', user_id=user.id) }}" class="btn btn-outline">{{ icon('pencil', 18) }} Edit</a>
+    {% if user.id != current_user.id %}{{ delete_form(url_for('admin_user_delete', user_id=user.id), 'Delete this user? Their requests are kept.') }}{% endif %}
+{% endblock %}
+{% block admin_content %}
+<section class="panel panel-pad mb-4">
+    <div class="profile-head">
+        {{ avatar(user.name) }}
+        <div><span class="role-badge{{ '' if user.is_admin else ' role-user' }}">{{ 'Admin' if user.is_admin else 'User' }}</span></div>
+    </div>
+    <dl class="kv">
+        <dt>Email</dt><dd>{{ user.email }}</dd>
+        <dt>Phone</dt><dd>{{ user.phone }}</dd>
+        <dt>Vehicle</dt><dd>{{ user.vehicle_type or '–' }} {{ plate(user.vehicle_number) }}</dd>
+        <dt>Role</dt><dd>{{ 'Admin' if user.is_admin else 'User' }}</dd>
+        <dt>Joined</dt><dd>{{ user.created_at.strftime('%Y-%m-%d') }}</dd>
+    </dl>
+</section>
+<div class="panel-head"><h2>Service requests ({{ user_requests|length }})</h2></div>
+{% if user_requests %}
+<div class="table-card"><div class="table-scroll">
+    <table class="table table-stack">
+        <thead><tr><th>ID</th><th>Service</th><th>Status</th><th>Created</th></tr></thead>
+        <tbody>
+        {% for r in user_requests %}
+            <tr>
+                <td class="cell-primary num-cell" data-label="ID"><a href="{{ url_for('admin_request_detail', request_id=r.id) }}">{{ r.id }}</a></td>
+                <td data-label="Service">{{ r.service }}</td>
+                <td data-label="Status">{{ status_badge(r.status) }}</td>
+                <td class="nowrap" data-label="Created">{{ r.createdAt }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div></div>
+{% else %}
+<div class="empty"><h3>No requests yet</h3><p>No requests from this user.</p></div>
+{% endif %}
+{% endblock %}

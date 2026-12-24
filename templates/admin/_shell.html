@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% from '_icons.html' import icon %}
+{% block body_class %}is-admin{% endblock %}
+{% block content %}
+{% set ep = request.endpoint or '' %}
+<div class="admin">
+    <aside class="admin-side">
+        <div class="admin-side-title">{{ icon('shield', 22) }} Admin panel</div>
+        <nav class="admin-nav" aria-label="Admin">
+            <a class="admin-link" href="{{ url_for('admin_dashboard') }}" {% if ep == 'admin_dashboard' %}aria-current="page"{% endif %}>{{ icon('dashboard', 20) }} Overview</a>
+            <a class="admin-link" href="{{ url_for('admin_users') }}" {% if ep.startswith('admin_user') %}aria-current="page"{% endif %}>{{ icon('users', 20) }} Users</a>
+            <a class="admin-link" href="{{ url_for('admin_requests') }}" {% if ep.startswith('admin_request') %}aria-current="page"{% endif %}>{{ icon('tow', 20) }} Requests</a>
+            <a class="admin-link" href="{{ url_for('admin_feedback') }}" {% if ep.startswith('admin_feedback') %}aria-current="page"{% endif %}>{{ icon('message', 20) }} Feedback</a>
+        </nav>
+        <div class="admin-side-foot">
+            <a class="admin-link" href="{{ url_for('home') }}">{{ icon('home', 20) }} Back to site</a>
+        </div>
+    </aside>
+    <div class="admin-main">
+        <div class="admin-main-inner">
+            <div class="admin-head">
+                <div>{% block admin_crumb %}{% endblock %}<h1>{% block admin_title %}{% endblock %}</h1></div>
+                <div class="admin-head-actions">{% block admin_actions %}{% endblock %}</div>
+            </div>
+            {% block admin_content %}{% endblock %}
+        </div>
+    </div>
+</div>
+{% endblock %}

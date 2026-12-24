@@ -1,0 +1,28 @@
+{#- Standalone on purpose (does not extend base.html): it must still render if the database is down. -#}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0C5B40">
+    <title>{{ title }} - RoadAssist 24/7</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/favicon.svg') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v='20261124') }}">
+</head>
+<body>
+<main class="error-page" id="main">
+    <div class="board error-board">
+        <p class="error-code">{{ code }}</p>
+        <h1>{{ title }}</h1>
+        <p>{{ message }}</p>
+        <div class="cluster cluster-center">
+            <a class="btn btn-primary btn-lg" href="{{ url_for('home') }}">Back to home</a>
+            <a class="btn btn-on-dark btn-lg" href="tel:+919876543210">Call +91 98765 43210</a>
+        </div>
+    </div>
+</main>
+</body>
+</html>

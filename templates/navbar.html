@@ -1,0 +1,40 @@
+{% from '_icons.html' import icon, brand_mark %}
+{% set ep = request.endpoint or '' %}
+<header class="site-header" data-header>
+    <div class="wrap header-bar">
+        <a class="brand" href="{{ url_for('home') }}" aria-label="RoadAssist 24/7 home">
+            {{ brand_mark(38) }}<span class="brand-text">RoadAssist<span class="brand-247">24/7</span></span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu" data-nav-toggle>
+            {{ icon('menu', 24, 'i-open') }}{{ icon('x', 24, 'i-close') }}
+        </button>
+        <div class="site-menu" id="site-menu">
+            <div class="site-menu-inner">
+                <nav class="site-nav" aria-label="Main">
+                    <a class="nav-link" href="{{ url_for('home') }}" {% if ep == 'home' %}aria-current="page"{% endif %}>Home</a>
+                    <a class="nav-link" href="{{ url_for('services_page') }}" {% if ep in ('services_page', 'service_request') %}aria-current="page"{% endif %}>Services</a>
+                    <a class="nav-link" href="{{ url_for('about') }}" {% if ep == 'about' %}aria-current="page"{% endif %}>About</a>
+                    <a class="nav-link" href="{{ url_for('contact') }}" {% if ep == 'contact' %}aria-current="page"{% endif %}>Contact</a>
+                    <a class="nav-link" href="{{ url_for('feedback') }}" {% if ep == 'feedback' %}aria-current="page"{% endif %}>Feedback</a>
+                    <a class="nav-link" href="{{ url_for('track_form') }}" {% if ep in ('track_form', 'track_request') %}aria-current="page"{% endif %}>Track</a>
+                </nav>
+                <div class="header-actions">
+                    <a class="btn btn-call btn-sm" href="tel:+919876543210">{{ icon('phone', 18) }}<span class="call-text">Call <span class="call-number">+91 98765 43210</span></span></a>
+                    {% if current_user.is_authenticated %}
+                        {% if current_user.is_admin %}
+                        <a class="btn btn-outline btn-sm" href="{{ url_for('admin_dashboard') }}">{{ icon('shield', 18) }} Admin</a>
+                        {% endif %}
+                        <a class="btn btn-outline btn-sm" href="{{ url_for('dashboard') }}">{{ icon('dashboard', 18) }} Dashboard</a>
+                        <form method="post" action="{{ url_for('logout') }}" class="inline-form">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit" class="btn btn-ghost btn-sm">{{ icon('log-out', 18) }} Logout</button>
+                        </form>
+                    {% else %}
+                        <a class="btn btn-ghost btn-sm" href="{{ url_for('login') }}">{{ icon('log-in', 18) }} Login</a>
+                        <a class="btn btn-board btn-sm" href="{{ url_for('register') }}">{{ icon('user-plus', 18) }} Register</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</header>

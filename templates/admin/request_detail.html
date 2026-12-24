@@ -1,0 +1,32 @@
+{% extends 'admin/_shell.html' %}
+{% from '_icons.html' import icon %}
+{% from '_macros.html' import status_badge, delete_form, service_icon %}
+{% block title %}{{ item.id }} - Admin{% endblock %}
+{% block admin_crumb %}<p class="admin-crumb"><a href="{{ url_for('admin_requests') }}">Back to requests</a></p>{% endblock %}
+{% block admin_title %}Request {{ item.id }}{% endblock %}
+{% block admin_content %}
+<div class="detail-grid">
+    <section class="panel panel-pad">
+        <dl class="kv mb-4">
+            <dt>Service</dt><dd>{{ service_icon(item.service, 18) }} {{ item.service }}</dd>
+            <dt>Status</dt><dd>{{ status_badge(item.status) }}</dd>
+            <dt>Created</dt><dd>{{ item.createdAt }}</dd>
+            <dt>Customer</dt><dd>{% if item.user %}<a href="{{ url_for('admin_user_detail', user_id=item.user.id) }}">{{ item.user.name }}</a> ({{ item.email }}){% else %}{{ item.details.get('name') or 'Guest' }}{% endif %}</dd>
+        </dl>
+        <h2>Details</h2>
+        <div class="table-scroll"><table class="details-table"><tbody>
+            {% for key, value in item.details.items() %}<tr><th>{{ key.replace('_', ' ')|title }}</th><td>{{ value }}</td></tr>{% endfor %}
+        </tbody></table></div>
+    </section>
+    <div class="stack">
+        <section class="panel panel-pad">
+            <h2>Update status</h2>
+            <div class="fx">{{ render_form(form, button_map={'submit': 'primary'}) }}</div>
+        </section>
+        <div class="danger-zone">
+            <p>Deleting a request can't be undone.</p>
+            {{ delete_form(url_for('admin_request_delete', request_id=item.id), 'Delete this request permanently?') }}
+        </div>
+    </div>
+</div>
+{% endblock %}

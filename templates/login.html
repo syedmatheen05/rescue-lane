@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% from '_icons.html' import icon %}
+{% block title %}Login - RoadAssist 24/7{% endblock %}
+{% block content %}
+<section class="section section-tight">
+    <div class="wrap">
+        <div class="auth">
+            <aside class="auth-aside board">
+                <div>
+                    <h2>Your details, saved once.</h2>
+                    <p>Login to ask for help in a few taps and follow every request.</p>
+                </div>
+                <ul class="auth-points">
+                    <li>{{ icon('car', 20) }} Vehicle and phone attached to each request</li>
+                    <li>{{ icon('pin', 20) }} Track progress from your dashboard</li>
+                </ul>
+                <div class="auth-lane" aria-hidden="true"></div>
+            </aside>
+            <div class="auth-main">
+                <h1>Welcome back</h1>
+                <p class="lead">Enter your email and password to continue.</p>
+                <div class="fx">{{ render_form(form, button_map={'submit': 'primary btn-lg w-100'}) }}</div>
+                <p class="auth-alt">Don't have an account? <a href="{{ url_for('register', next=request.args.get('next')) }}">Register</a></p>
+                {% if config.SHOW_DEMO %}<p class="demo-hint">Demo: admin@roadassist.com / admin123</p>{% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% from '_icons.html' import icon %}
+{% from '_macros.html' import status_badge, page_head, plate, service_icon %}
+{% block title %}Track Request - RoadAssist 24/7{% endblock %}
+{% block content %}
+{% set steps = [
+    ('Received', 'inbox', 'We have your request.'),
+    ('Dispatched', 'tow', 'Help is on the way.'),
+    ('In Progress', 'wrench', 'Work is under way.'),
+    ('Completed', 'check', 'All done.')
+] %}
+{{ page_head('Track Your Request', 'Enter the request ID you were given when you asked for help.') }}
+<section class="section">
+    <div class="wrap-narrow">
+        <div class="panel panel-pad track-card">
+            <div class="fx">{{ render_form(form, button_map={'submit': 'primary'}) }}</div>
+        </div>
+
+        {% if result %}
+        {% set cur = namespace(i=-1) %}
+        {% for name, glyph, text in steps %}{% if name == result.status %}{% set cur.i = loop.index0 %}{% endif %}{% endfor %}
+        <article class="panel panel-pad" aria-live="polite">
+            <div class="ticket-head">
+                <div class="ticket-id">
+                    <span class="muted">Request ID</span>
+                    {{ plate(result.id, 'id') }}
+                    <button type="button" class="btn btn-outline btn-sm copy-btn" data-copy="{{ result.id }}">{{ icon('copy', 16) }}<span class="copy-label">Copy</span></button>
+                </div>
+                {{ status_badge(result.status) }}
+            </div>
+            <dl class="ticket-facts">
+                <div><dt>Service</dt><dd>{{ service_icon(result.service, 20) }} {{ result.service }}</dd></div>
+                <div><dt>Created</dt><dd>{{ result.createdAt }}</dd></div>
+                <div><dt>Status</dt><dd>{{ result.status }}</dd></div>
+            </dl>
+
+            {% if result.status == 'Cancelled' %}
+            <div class="notice notice-danger">
+                {{ icon('x-circle', 22) }}
+                <p><strong>This request was cancelled.</strong> If you still need help, call us on <a href="tel:+919876543210">+91 98765 43210</a>.</p>
+            </div>
+            {% else %}
+            <ol class="route" aria-label="Request progress">
+                {% for name, glyph, text in steps %}
+                {% set done = loop.index0 < cur.i or (loop.index0 == cur.i and name == 'Completed') %}
+                {% set now = loop.index0 == cur.i and not done %}
+                <li class="route-step {{ 'is-done' if done else ('is-current' if now else '') }}" {% if loop.index0 == cur.i %}aria-current="step"{% endif %}>
+                    <span class="route-node">{{ icon('check' if done else glyph, 18) }}</span>
+                    <strong>{{ name }}</strong>
+                    <span class="route-text">{{ text }}</span>
+                    <span class="visually-hidden">{{ 'Done' if done else ('Current step' if now else 'Not yet') }}</span>
+                </li>
+                {% endfor %}
+            </ol>
+            {% endif %}
+        </article>
+        {% elif form.request_id.data and request.method == 'GET' %}
+        <div class="notice notice-warning">
+            {{ icon('alert', 22) }}
+            <p><strong>We couldn't find request {{ form.request_id.data }}.</strong> Check the ID and try again, or call us on <a href="tel:+919876543210">+91 98765 43210</a>.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
